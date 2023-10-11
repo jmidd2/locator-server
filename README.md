@@ -22,6 +22,30 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
+## Environment Variables
+These values should be set in a .env file:
+
+For Database config:
+```dotenv
+DATABASE_HOST
+DATABASE_PORT
+DATABASE_USER
+DATABASE_PASS
+DATABASE_DB
+```
+
+For Redis:
+```dotenv
+REDIS_HOST
+REDIS_PORT
+```
+
+MQTT Broker Connection
+```dotenv
+MQTT_BROKER_HOST
+MQTT_BROKER_PORT
+```
+
 ## Description
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
