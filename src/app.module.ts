@@ -26,6 +26,7 @@ import configuration, { AppConfig } from './config/development';
           synchronize: process.env.NODE_ENV !== 'production', // In production disable
         };
       },
+      inject: [ConfigService],
     }),
   ],
   controllers: [AppController],
