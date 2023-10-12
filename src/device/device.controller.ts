@@ -7,9 +7,10 @@ import {
   Param,
   Delete,
 } from '@nestjs/common';
+import { MessagePattern, Payload } from '@nestjs/microservices';
+import { DeviceUpdateMessageDto } from '../types/device';
 import { DeviceService } from './device.service';
 import { CreateDeviceDto } from './dto/create-device.dto';
-import { LocationUpdateDto } from './dto/location-update.dto';
 import { UpdateDeviceDto } from './dto/update-device.dto';
 
 @Controller('device')
@@ -21,8 +22,12 @@ export class DeviceController {
     return this.deviceService.create(createDeviceDto);
   }
 
-  @Post('/location')
-  handleLocation(@Body() payload: LocationUpdateDto) {
+  /**
+   * MQTT Sub Handler for location topic updates
+   * @param {LocationUpdateDto} payload
+   */
+  @MessagePattern('location')
+  handleLocation(@Payload() payload: DeviceUpdateMessageDto) {
     return this.deviceService.handleLocationUpdate(payload);
   }
 

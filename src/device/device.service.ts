@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Location } from '../types/device';
+import { DeviceUpdateMessageDto, Location } from '../types/device';
 import { CreateDeviceDto } from './dto/create-device.dto';
 import { UpdateDeviceDto } from './dto/update-device.dto';
 import { LocationUpdateEvent } from './events/location-update.event';
@@ -25,8 +25,8 @@ export class DeviceService {
    * Handles response when a device publishes an update to the MQTT broker
    * @param payload
    */
-  handleLocationUpdate(payload: LocationUpdateDto) {
-    let { deviceId, location, time } = payload;
+  handleLocationUpdate(payload: DeviceUpdateMessageDto) {
+    let { clientId, location, time, satellites } = payload;
     let status = Status.ConnectedValidGps;
     if (typeof location === 'string') {
       status = Status.ConnectedNoGps;
@@ -35,9 +35,10 @@ export class DeviceService {
 
     const locationUpdateEvent = new LocationUpdateEvent();
     locationUpdateEvent.location = location;
-    locationUpdateEvent.deviceId = deviceId;
+    locationUpdateEvent.clientId = clientId;
     locationUpdateEvent.status = status;
     locationUpdateEvent.time = time;
+    locationUpdateEvent.satellites = satellites;
     this.eventEmitter.emit('device.location.update', locationUpdateEvent);
 
     // Also need to save data to DB

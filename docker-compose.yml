@@ -23,6 +23,16 @@ services:
     networks:
       - locator-net
 
+  mosquitto:
+    image: eclipse-mosquitto
+    restart: always
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+
 #  redis:
 #    image: docker.io/redis
 #    restart: always
