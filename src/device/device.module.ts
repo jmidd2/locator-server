@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { StatusController } from './status/status.controller';
-import { StatusModule } from './status/status.module';
-import { LocationModule } from './location/location.module';
+import { DeviceService } from './device.service';
+import { DeviceController } from './device.controller';
+import { DeviceGateway } from './device.gateway';
 
 @Module({
-  controllers: [StatusController],
-  imports: [StatusModule, LocationModule],
+  controllers: [DeviceController],
+  providers: [DeviceService, DeviceGateway],
 })
 export class DeviceModule {}

@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import configuration, { AppConfig } from './config/development';
+import { DeviceModule } from './device/device.module';
 
 @Module({
   imports: [
@@ -28,6 +30,8 @@ import configuration, { AppConfig } from './config/development';
       },
       inject: [ConfigService],
     }),
+    EventEmitterModule.forRoot(),
+    DeviceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
